@@ -51,4 +51,20 @@ class ExpressionUtilTest {
         )
         assertThat(result, equalTo("\${some.expression.with:\$inlineDollar} and \${another.expression}"))
     }
+
+    @Test
+    fun `eval inserts replacement values containing dollar signs and backslashes literally`() {
+        val result = ExpressionUtil.eval(
+            input = "Value: \${foo}",
+            evaluators = mapOf(
+                "*" to object : ExpressionEvaluator<String> {
+                    override val name = "foo"
+                    override fun eval(expression: String, context: Map<String, *>) = "cost is \$5 and \\path\\to"
+                }
+            ),
+            onUnsupported = ExpressionUtil.UnsupportedBehaviour.NULLIFY,
+        )
+
+        assertThat(result, equalTo("Value: cost is \$5 and \\path\\to"))
+    }
 }
