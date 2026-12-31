@@ -139,6 +139,8 @@ class S3FileDownloader private constructor() {
         }
 
         files.map { it.removePrefix("/") }.filter { it.isNotEmpty() }.forEach { fileName ->
+            validateObjectKey(destDir, fileName)
+
             val s3Url = normalisedBaseUrl.removeSuffix("/") + "/" + fileName
             val localFile = File(destDir, fileName)
 
@@ -169,6 +171,21 @@ class S3FileDownloader private constructor() {
                     throw RuntimeException("Error downloading file: $s3Url to: $localFile", e)
                 }
             }
+        }
+    }
+
+    /**
+     * Validates that the given S3 object key resolves to a location within [destDir].
+     *
+     * @param destDir the destination directory
+     * @param fileName the object key, relative to the base URL
+     * @throws SecurityException if the key attempts to escape the destination directory
+     */
+    internal fun validateObjectKey(destDir: File, fileName: String) {
+        val basePath = destDir.canonicalFile.toPath()
+        val resolvedPath = File(destDir, fileName).canonicalFile.toPath()
+        if (!resolvedPath.startsWith(basePath)) {
+            throw SecurityException("Access denied: S3 object key '$fileName' attempts to escape the destination directory")
         }
     }
 
