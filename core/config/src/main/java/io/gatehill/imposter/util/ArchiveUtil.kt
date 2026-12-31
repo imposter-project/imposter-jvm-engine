@@ -57,14 +57,17 @@ internal object ArchiveUtil {
      */
     fun extractZipFileToDir(archive: File, destDir: File) {
         try {
-            val destDirPath = destDir.toPath()
+            val destDirPath = destDir.canonicalFile.toPath()
 
             val zipFs = FileSystems.newFileSystem(archive.toPath(), null as ClassLoader?)
             val root = zipFs.getPath("/")
 
             Files.walk(root).use { files ->
                 for (file in files) {
-                    val dest = destDirPath.resolve(root.relativize(file).toString())
+                    val dest = destDirPath.resolve(root.relativize(file).toString()).normalize()
+                    if (!dest.startsWith(destDirPath)) {
+                        throw IOException("Archive entry '$file' attempts to escape the destination directory")
+                    }
                     if (Files.isDirectory(file)) {
                         Files.createDirectories(dest)
                     } else {
