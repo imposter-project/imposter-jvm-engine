@@ -46,8 +46,8 @@ package io.gatehill.imposter.plugin.soap.parser
 import io.gatehill.imposter.plugin.soap.model.WsdlBinding
 import io.gatehill.imposter.plugin.soap.model.WsdlInterface
 import io.gatehill.imposter.plugin.soap.model.WsdlService
+import io.gatehill.imposter.util.XmlUtil
 import org.apache.logging.log4j.LogManager
-import org.jdom2.input.SAXBuilder
 import java.io.File
 
 /**
@@ -64,7 +64,7 @@ class VersionAwareWsdlParser(wsdlFile: File) : WsdlParser {
         // resolve relative to the parent directory of the WSDL file
         val entityResolver = WsdlRelativeXsdEntityResolver(wsdlFile.parentFile)
 
-        val document = SAXBuilder().apply { setEntityResolver(entityResolver) }.build(wsdlFile)
+        val document = XmlUtil.newSaxBuilder().apply { setEntityResolver(entityResolver) }.build(wsdlFile)
 
         val wsdlNamespaces = document.rootElement.namespacesInScope.filter {
             it.uri == Wsdl2Parser.wsdl2Namespace || it.uri == Wsdl1Parser.wsdl1Namespace

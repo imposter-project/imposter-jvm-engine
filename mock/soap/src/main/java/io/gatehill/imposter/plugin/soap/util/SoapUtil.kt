@@ -48,10 +48,10 @@ import io.gatehill.imposter.plugin.soap.model.MessageBodyHolder
 import io.gatehill.imposter.plugin.soap.model.ParsedRawBody
 import io.gatehill.imposter.plugin.soap.model.ParsedSoapMessage
 import io.gatehill.imposter.util.BodyQueryUtil
+import io.gatehill.imposter.util.XmlUtil
 import io.vertx.core.buffer.Buffer
 import org.jdom2.Document
 import org.jdom2.Namespace
-import org.jdom2.input.SAXBuilder
 import javax.xml.namespace.QName
 
 object SoapUtil {
@@ -101,7 +101,7 @@ object SoapUtil {
     }
 
     private fun parseDoc(body: Buffer): Document = body.bytes.inputStream().use { stream ->
-        SAXBuilder().build(stream)
+        XmlUtil.newSaxBuilder().build(stream)
     }
 
     fun wrapInEnv(body: String, soapNamespace: Namespace): String {

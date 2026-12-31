@@ -45,8 +45,8 @@ package io.gatehill.imposter.placeholder
 
 import io.gatehill.imposter.expression.QueryProvider
 import io.gatehill.imposter.util.BodyQueryUtil
+import io.gatehill.imposter.util.XmlUtil
 import org.apache.logging.log4j.LogManager
-import org.jdom2.input.SAXBuilder
 import java.io.StringReader
 
 /**
@@ -76,7 +76,7 @@ class QueryProviderImpl : QueryProvider {
         try {
             val document: Any = when (rawValue) {
                 // raw XML
-                is String -> SAXBuilder().build(StringReader(rawValue))
+                is String -> XmlUtil.newSaxBuilder().build(StringReader(rawValue))
 
                 // assumes already a document/element/node etc.
                 else -> rawValue
