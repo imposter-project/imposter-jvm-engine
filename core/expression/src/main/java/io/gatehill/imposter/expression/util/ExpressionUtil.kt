@@ -45,6 +45,7 @@ package io.gatehill.imposter.expression.util
 import io.gatehill.imposter.expression.QueryProvider
 import io.gatehill.imposter.expression.eval.ExpressionEvaluator
 import org.apache.logging.log4j.LogManager
+import java.util.regex.Matcher
 import java.util.regex.Pattern
 
 /**
@@ -101,7 +102,7 @@ object ExpressionUtil {
                 val result = evalSingle(expression, evaluators, context, queryProvider, onUnsupported)
                 LOGGER.trace("{}={}", expression, result)
                 if (result.replace) {
-                    matcher.appendReplacement(sb, result.replacement)
+                    matcher.appendReplacement(sb, Matcher.quoteReplacement(result.replacement ?: ""))
                 } else {
                     matcher.appendReplacement(sb, "")
                     sb.append(matcher.group(0))
