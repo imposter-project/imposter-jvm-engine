@@ -47,15 +47,18 @@ import io.gatehill.imposter.http.HttpExchange
 import io.gatehill.imposter.http.HttpRequest
 import org.hamcrest.MatcherAssert.assertThat
 import org.hamcrest.Matchers.equalTo
+import org.hamcrest.Matchers.nullValue
 import org.hamcrest.core.IsEqual
 import org.jdom2.Document
 import org.jdom2.Namespace
 import org.jdom2.input.SAXBuilder
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.io.TempDir
 import org.mockito.Mockito.anyString
 import org.mockito.kotlin.doReturn
 import org.mockito.kotlin.mock
 import java.io.StringReader
+import java.nio.file.Path
 import java.util.concurrent.atomic.AtomicReference
 
 /**
@@ -134,5 +137,24 @@ class BodyQueryUtilTest {
     fun normaliseXPathExpressionIgnoreExisting() {
         val normalised = BodyQueryUtil.normaliseXPathExpression("//*[local-name()='foo']/bar")
         assertThat(normalised, IsEqual.equalTo("//*[local-name()='foo']/*[local-name()='bar']"))
+    }
+
+    @Test
+    fun `query request body using XPath does not resolve external entities`(@TempDir tempDir: Path) {
+        val canaryFile = tempDir.resolve("canary.txt").toFile().apply { writeText("canary-content") }
+        val body = """<?xml version="1.0"?>
+<!DOCTYPE root [ <!ENTITY external SYSTEM "${canaryFile.toURI()}"> ]>
+<root>&external;</root>"""
+
+        val exchange = mock<HttpExchange> {
+            val httpRequest = mock<HttpRequest> {
+                on { bodyAsString } doReturn body
+            }
+            on { this.request } doReturn httpRequest
+            on { getOrPut<AtomicReference<Document>>(anyString(), org.mockito.kotlin.any()) } doReturn AtomicReference<Document>()
+        }
+
+        val result = BodyQueryUtil.queryRequestBodyXPath("/root", null, exchange)
+        assertThat(result, nullValue())
     }
 }

@@ -56,7 +56,6 @@ import org.jdom2.Element
 import org.jdom2.Namespace
 import org.jdom2.filter.Filter
 import org.jdom2.filter.Filters
-import org.jdom2.input.SAXBuilder
 import org.jdom2.xpath.XPathExpression
 import org.jdom2.xpath.XPathFactory
 import java.io.StringReader
@@ -178,7 +177,7 @@ object BodyQueryUtil {
 
         var xmlDocument = xmlDocumentHolder.get()
         if (null == xmlDocument) {
-            xmlDocument = SAXBuilder().build(StringReader(body ?: ""))
+            xmlDocument = XmlUtil.newSaxBuilder().build(StringReader(body ?: ""))
             xmlDocumentHolder.set(xmlDocument)
         }
         return xmlDocument
