@@ -3,6 +3,40 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [4.9.4] - 2027-01-01
+### Changed
+- chore(deps): bump actions/setup-java from 5 to 5.6.0
+- chore(deps): bump actions/setup-java from 5.6.0 to 5.7.0
+- chore(deps): bump actions/setup-java from 5.7.0 to 6.0.0
+- chore(deps): bump actions/setup-java from 6.0.0 to 6.0.1
+- chore(deps): bump actions/setup-java from 6.0.1 to 6.1.0
+- chore(deps): bump actions/setup-java from 6.1.0 to 6.2.0
+- chore(deps): bump actions/setup-java from 6.2.0 to 6.3.0
+- chore(deps): bump com.amazonaws:aws-lambda-java-events from 3.11.3 to 3.16.1
+- chore(deps): bump com.amazonaws:aws-lambda-java-log4j2 from 1.5.1 to 1.6.0
+- chore(deps): bump com.fasterxml.jackson.core:jackson-databind from 2.21.0 to 2.22.1
+- chore(deps): bump hbaseApi from 0.98.18-hadoop2 to 0.98.24-hadoop2
+- chore(deps): bump io.swagger.parser.v3:swagger-parser-v3
+- chore(deps): bump io.swagger.parser.v3:swagger-parser-v3 from 2.1.22 to 2.1.34
+- chore(deps): bump jakarta.xml.ws:jakarta.xml.ws-api from 4.0.0 to 4.0.3
+- chore(deps): bump junit-platform-launcher from 1.10.0 to 1.14.4
+- chore(deps): bump net.bytebuddy:byte-buddy-dep from 1.12.19 to 1.18.11
+- chore(deps): bump org.apache.xmlbeans:xmlbeans from 5.1.1 to 5.4.1
+- chore(deps): bump org.mockito.kotlin:mockito-kotlin from 5.4.0 to 6.4.0
+- chore(deps): bump org.redisson:redisson from 3.17.7 to 4.6.0
+- chore(deps): bump org.redisson:redisson from 4.6.0 to 4.6.1
+- chore(deps): bump version_coroutines from 1.10.2 to 1.11.0
+- chore(deps): bump version_jackson from 2.21.0 to 2.22.1
+- chore(deps): bump version_log4j from 2.20.0 to 2.26.1
+- ci(deps): bump actions/checkout from 6 to 7
+
+### Fixed
+- fix: confine S3 config downloads to the destination directory
+- fix: confine zip extraction entries to the destination directory
+- fix: harden XML parsing against external entity processing (#56)
+- fix: mask sensitive values in ImposterConfig.toString() (#59)
+- fix: quote replacement values during expression evaluation (#57)
+
 ## [4.9.3] - 2026-06-14
 ### Changed
 - chore(deps): bump com.amazonaws:aws-lambda-java-tests from 1.1.1 to 1.1.2
